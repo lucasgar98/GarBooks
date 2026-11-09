@@ -51,10 +51,12 @@ function FormularioContainer() {
             return;
         }
         // Subimos la imagen seleccionada al servidor Imgbb, para lo cual debemos hacer una consulta a ese servidor
+        const apiEndpoint = "https://api.imgbb.com/1/upload";  // Endpoint de la API
+        // Clave para subir las imágenes a Imgbb (se declara como variable de entorno en el archivo .env)
+        const apiKey = import.meta.env.VITE_IMGBB_API_KEY;
+        console.log(apiKey);
         // Para subir la imagen a Imgbb, debemos crear un objeto especial llamado FormData, que está diseñado
         // para enviar archivos y datos de formulario
-        const apiEndpoint = "https://api.imgbb.com/1/upload";  // Endpoint de la API
-        const apiKey = "8b546fd816cd22720ec2e4a01e851b28";  // Clave para subir las imágenes a Imgbb
         const formData = new FormData();
         // Agregamos el archivo de la imagen a FormData
         formData.append("image", archivoImg);
