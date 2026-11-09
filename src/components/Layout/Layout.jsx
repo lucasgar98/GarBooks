@@ -5,6 +5,9 @@ de la etiqueta main. Este componente será invocado por el componente App, y a s
 header (encabezado) y al footer (pie de página) */
 import Header from "../Header/Header.jsx";
 import Footer from "../Footer/Footer.jsx";
+// Importamos el componente Outlet, el cual reemplaza al children y renderiza aquellos componentes que
+// estén relacionados con la URL  a través del sistema de rutas
+import { Outlet } from "react-router-dom";
 
 function Layout({children}) {
     
@@ -12,7 +15,8 @@ function Layout({children}) {
         <>
             <Header /> {/* Header*/}
             <main>
-                {children} {/* Contenido principal de la página */}
+                {/* Renderizamos el contenido principal de la ruta activa a través del Outlet */}
+                <Outlet />
             </main>
             <Footer /> {/*Footer */}
         </>

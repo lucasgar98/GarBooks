@@ -9,7 +9,7 @@ function ProductosList({productos}) {
         <div style={{display: "flex", gap: "20px", justifyContent: "center"}}>
             {
                 productos.map(prod => (
-                    <Producto key={prod.id} nombre={prod.nombre} precio={prod.precio} stock={prod.stock} imagen={prod.imagen} />
+                    <Producto key={prod.id} id={prod.id} nombre={prod.nombre} precio={prod.precio} stock={prod.stock} imagen={prod.imagen} />
                 ))
             }
         </div>
