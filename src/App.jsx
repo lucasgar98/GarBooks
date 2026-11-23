@@ -7,6 +7,7 @@ import ProductosContainer from './components/ProductosContainer/ProductosContain
 import FormularioContainer from './components/FormularioContainer/FormularioContainer.jsx';
 import { Routes, Route } from 'react-router-dom';
 import ProductoDetalle from './components/ProductoDetalle/ProductoDetalle.jsx';
+import Carrito from './components/Carrito/Carrito.jsx';
 
 function App() {
     
@@ -61,6 +62,8 @@ function App() {
                 } />
                 {/* Muestra el detalle de un libro con un determinado ID */}
                 <Route path="/libro/:id" element={<ProductoDetalle />} />
+                {/* Permite acceder al carrito de compras */}
+                <Route path="/carrito" element={<Carrito />} />
             </Route>
         </Routes>
     );
