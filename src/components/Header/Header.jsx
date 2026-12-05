@@ -4,6 +4,7 @@ las secciones de la página. Este componente es invocado por Layout */
 import { Link } from "react-router-dom";
 // Importamos el hook useCart para acceder al contexto
 import { useCart } from "../../context/CarritoContext";
+import styles from "./Header.module.css";
 
 function Header() {
     // Obtenemos del contexto la función para obtener la cantidad de productos
@@ -11,18 +12,18 @@ function Header() {
     const totalLibros = getCartQuantity();
     
     return (
-        <header style={{backgroundColor: "#eeb845cf"}}>
-            <div style={{display: "flex", justifyContent: "space-between", alignItems: "center"}}>
+        <header className={styles.header}>
+            <div>
                 <h1>GarBooks</h1>
-                <nav style={{display: "flex", gap: "20px"}}>
+                <nav>
                     {/* Enlaces a diferentes secciones de la página, definidas con el componente
                     <Link>, el cual reemplaza a la etiqueta*/}
-                    <strong><Link to="/" style={{textDecoration: "none", color: "var(--text)" }}>Inicio</Link></strong>
-                    <strong><Link to="/libros" style={{textDecoration: "none", color: "var(--text)"}}>Nuestros libros</Link></strong>
-                    <strong><Link to="/alta" style={{textDecoration: "none", color: "var(--text)"}}>Agregar libro</Link></strong>
-                    <strong><Link to="/nosotros" style={{textDecoration: "none", color: "var(--text)"}}>Quiénes somos</Link></strong>
-                    <strong><Link to="/contacto" style={{textDecoration: "none", color: "var(--text)"}}>Contacto</Link></strong>
-                    <strong><Link to="/carrito" style={{textDecoration: "none", color: "var(--text)"}}>Carrito 🛒<span>{totalLibros}</span></Link></strong>
+                    <Link to="/" className={styles.header_links}>Inicio</Link>
+                    <Link to="/libros" className={styles.header_links}>Nuestros libros</Link>
+                    <Link to="/alta" className={styles.header_links}>Agregar libro</Link>
+                    <Link to="/nosotros" className={styles.header_links}>Quiénes somos</Link>
+                    <Link to="/contacto" className={styles.header_links}>Contacto</Link>
+                    <Link to="/carrito" className={styles.header_links}>Carrito 🛒<span>{totalLibros}</span></Link>
                 </nav>
             </div>
         </header>

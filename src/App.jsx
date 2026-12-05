@@ -22,7 +22,7 @@ function App() {
                             <h1>Bienvenidos a GarBooks</h1>
                             <p>La mejor tienda de libros online. Libros usados en excelente estado a precios increíbles.</p>
                         </section>
-                        <section style={{margin: "10px 0"}}>
+                        <section className="book_cards_section">
                         {/* Acá van las tarjetas de productos */}
                             <h2>Destacados de hoy</h2>
                             <ProductosContainer />
@@ -40,7 +40,7 @@ function App() {
                 <Route path="/alta" element={
                     <>
                         <h1>Agregar nuevo libro</h1>
-                        <section style={{display: "flex", justifyContent: "center", margin: "15px 0"}}>
+                        <section className="form_section">
                             {/* Acá va el formulario para agregar nuevos productos */}
                             <FormularioContainer />
                         </section>

@@ -1,6 +1,7 @@
 // ====== CARRITO =======
 /* Componente presentacional que muestra el carrito de compras con la lista de productos agregados.
 Se renderiza este componente cuando se accede a la ruta /carrito */
+import styles from "./Carrito.module.css";
 import { useCart } from "../../context/CarritoContext";
 import { Link } from "react-router-dom";
 
@@ -37,9 +38,9 @@ function Carrito () {
             }
             <hr /> {/* Línea horizontal que separa contenido */}
             <h3>Total a pagar: ${getCartTotal()}</h3>
-            <div style={{display: "flex", justifyContent: "center", gap: "10px"}}>
+            <div className={styles.btn_container}>
                 <button onClick={clearCart}>Vaciar carrito</button>
-                <button onClick={finalizarCompra}><Link to="/" style={{textDecoration: "none", color: "var(--text-h)"}}>Finalizar compra</Link></button>
+                <button onClick={finalizarCompra}><Link to="/" className={styles.link_finalizar}>Finalizar compra</Link></button>
             </div>
         </section>
     );

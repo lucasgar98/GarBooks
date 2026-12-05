@@ -1,0 +1,10 @@
+.btn_container {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.link_finalizar {
+    text-decoration: none;
+    color: var(--text);
+}

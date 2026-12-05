@@ -8,6 +8,7 @@ clic sobre un producto, se abra una página con los detalles del mismo */
 import { Link } from "react-router-dom";
 import { useCart } from "../../context/CarritoContext.jsx";
 import { useState } from "react";
+import styles from "./Producto.module.css";
 
 function Producto({id, nombre, precio, stock, imagen}) {
     // Creamos un objeto producto a partir de las propiedades
@@ -37,20 +38,20 @@ function Producto({id, nombre, precio, stock, imagen}) {
     }
 
     return(
-        <div style={{maxWidth: "300px", border: "1px solid #ddd", borderRadius: "8px", padding: "15px"}}>
-            <Link to={`/libro/${id}`} style={{textDecoration: "none", color: "var(--text)"}}>
-                <img src={imagen} style={{width: "250px", height: "150px"}}></img>
+        <div className={styles.book_card}>
+            <Link to={`/libro/${id}`} className={styles.link_detalle}>
+                <img src={imagen} className={styles.book_img}></img>
                 <h3>{nombre}</h3>
                 <strong><p>${precio}</p></strong>
-                <span>Stock: {stock}</span> <br />
+                <span>Stock: {stock}</span>
             </Link>
-            <div style={{display: "flex", justifyContent: "center", gap: "10px"}}>
+            <div className={styles.btn_inc_dec}>
                 <button onClick={decrementarLibros}>-</button>
                 {/* Mostramos la cantidad actual ya existente en el carrito de un determinado 
                 producto entre el botón de decrementar y el botón de incrementar */}
                 <label>{cantidadActual}</label>
                 <button onClick={incrementarLibros}>+</button>
-            </div> <br />
+            </div>
             <button onClick={agregarLibro}>Agregar {cantidad} al carrito</button>
         </div>
     );

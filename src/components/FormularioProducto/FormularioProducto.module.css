@@ -1,0 +1,14 @@
+.form_producto {
+    max-width: 400px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.form_producto input {
+    max-width: 200px;
+}
+
