@@ -20,7 +20,7 @@ function Header() {
                     <Link>, el cual reemplaza a la etiqueta*/}
                     <Link to="/" className={styles.header_links}>Inicio</Link>
                     <Link to="/libros" className={styles.header_links}>Nuestros libros</Link>
-                    <Link to="/alta" className={styles.header_links}>Agregar libro</Link>
+                    <Link to="/gestion" className={styles.header_links}>Gestionar libros</Link>
                     <Link to="/nosotros" className={styles.header_links}>Quiénes somos</Link>
                     <Link to="/contacto" className={styles.header_links}>Contacto</Link>
                     <Link to="/carrito" className={styles.header_links}>Carrito 🛒<span>{totalLibros}</span></Link>

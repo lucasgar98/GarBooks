@@ -8,9 +8,10 @@ import FormularioContainer from './components/FormularioContainer/FormularioCont
 import { Routes, Route } from 'react-router-dom';
 import ProductoDetalle from './components/ProductoDetalle/ProductoDetalle.jsx';
 import Carrito from './components/Carrito/Carrito.jsx';
+import Gestion from './components/Gestion/Gestion.jsx';
 
 function App() {
-    
+
     return (
         <Routes> {/* Componente que va a estar viendo qué pasa con la URL del navegador */}
             {/* Ruta "padre" de todas las otras rutas. Envuelve a todas las rutas de la página */}
@@ -23,9 +24,9 @@ function App() {
                             <p>La mejor tienda de libros online. Libros usados en excelente estado a precios increíbles.</p>
                         </section>
                         <section className="book_cards_section">
-                        {/* Acá van las tarjetas de productos */}
+                            {/* Acá van las tarjetas de productos */}
                             <h2>Destacados de hoy</h2>
-                            <ProductosContainer />
+                            <ProductosContainer soloOferta={true} />
                         </section>
                     </>
                 } />
@@ -34,17 +35,15 @@ function App() {
                     <section>
                         <h1>Nuestros libros</h1>
                         <p>Contamos con más de 50 títulos disponibles sobre distintos géneros. </p>
+                        <ProductosContainer soloOferta={false} />
                     </section>
                 } />
-                {/* Permite agregar un nuevo libro */}
-                <Route path="/alta" element={
-                    <>
-                        <h1>Agregar nuevo libro</h1>
-                        <section className="form_section">
-                            {/* Acá va el formulario para agregar nuevos productos */}
-                            <FormularioContainer />
-                        </section>
-                    </>
+                {/* Permite gestionar los libros que ofrece la página */}
+                <Route path="/gestion" element={
+                    <section className="form_section">
+                        {/* Acá va el formulario para agregar/editar un libro junto con el listado de productos */}
+                        <Gestion />
+                    </section>
                 } />
                 {/* Muestra de qué trata la página, junto con los integrantes del equipo en tarjetas */}
                 <Route path="/nosotros" element={

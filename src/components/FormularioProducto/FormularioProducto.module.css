@@ -1,14 +1,38 @@
+.form_container {
+    display: flex;
+    justify-content: center;
+}
+
 .form_producto {
-    max-width: 400px;
+    max-width: 800px;
+    width: 60%;
     border: 1px solid var(--border);
     border-radius: 8px;
-    padding: 10px;
+    padding: 14px;
     display: flex;
     flex-direction: column;
     gap: 12px;
 }
 
 .form_producto input {
-    max-width: 200px;
+    display: block;
+    width: 100%;
 }
 
+.form_producto label {
+    display: block;
+    text-align: left;
+}
+
+.form_producto textarea {
+    display: block;
+    width: 100%;
+    font-size: 14px;
+    height: 150px;
+}
+
+.btn_container {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}

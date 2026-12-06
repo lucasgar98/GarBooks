@@ -2,10 +2,11 @@
 /* Componente contenedor o cerebro. Se encarga de ir a buscar la lista de productos a una API (inicialmente,
 para simular una consulta a una API, leemos datos de una archivo json). Le pasa la lista de productos
 al componente organizador */
-import {useEffect, useState} from "react";
+import { useEffect, useState } from "react";
 import ProductosList from "../ProductosList/ProductosList.jsx";
+import { leerLibros } from "../../services/productServices.js"
 
-function ProductosContainer() {
+function ProductosContainer({ soloOferta = false }) {
     // Creamos un estado para guardar los productos
     const [productos, setProductos] = useState([]);
     // Creamos un estado para guardar el error
@@ -14,40 +15,43 @@ function ProductosContainer() {
     // Esta variable arranca en true y se pone en false cuando se recibe la respuesta
     const [cargando, setCargando] = useState(true);
 
-    // Llamamos a useEffect para hacer una consulta a la API, la cual es una operación externa al componente
+    // Llamamos a useEffect para hacer una consulta a Firebase, la cual es una operación externa al componente
     useEffect(() => {
-        // Realizamos la consulta a la API (en este caso, al archivo productos.json)
-        fetch("/data/productos.json")
-        .then((respuesta) => {
-            console.log("Respuesta cruda del servidor: ", respuesta);
-            // Devolvemos la respuesta en formato JSON
-            return respuesta.json();
-        })
-        .then((datos) => {
-            console.log("Productos cargados: ", datos);
-            // Actualizamos el estado de productos
-            setProductos(datos);
-        })
-        .catch((error) => {
-            console.error("Error: ", error);
-            // Actualizamos el estado de error
-            setError(error);
-        })
-        .finally(() => {
-            // Si recibimos una respuesta, ponemos en false la variable cargando
-            setCargando(false);
-        });
+        async function obtenerLibros() {
+            try {
+                // Obtenemos los libros de la base de datos
+                const libros = await leerLibros();
+                // Actualizamos el estado de productos
+                setProductos(libros);
+            }
+            catch (error) {
+                console.error("Error al obtener los libros: ", error);
+                setError(error.message);
+            }
+            finally {
+                // Ponemos en false el estado cargando, para indicar que ya se recibió la respuesta
+                setCargando(false);
+            }
+        }
+        obtenerLibros();
     }, []);
 
-    if(cargando) {
-        return <p>Cargando, por favor espere...</p>;
+    if (cargando) {
+        // Si todavía no terminó la consulta, mostramos un mensaje de cargando
+        return <p>Cargando los libros, por favor espere...</p>;
     }
-    if(error) {
-        return <p>Error al obtener los productos: {error}</p>;
+    if (error) {
+        // Si hubo un error, mostramos un mensaje de error
+        return <p>Error al obtener los libros: {error}</p>;
     }
-    
+    // Se mostrarán los libros en oferta en la página de inicio y todos los libros en la sección
+    // de "Nuestros libros". Para ello pasamos al componente una prop soloOfertas, que valdrá true
+    // cuando el componente sea invocado desde la página de inicio, y false cuando el componente sea
+    // invocado desde la página de Nuesteos Libros
+    const librosVisibles = soloOferta == true ? productos.filter((prod) => prod.oferta == true) : productos;
+
     return (
-        <ProductosList productos={productos} />
+        <ProductosList productos={librosVisibles} />
     );
 }
 
