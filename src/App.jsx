@@ -10,6 +10,7 @@ import Carrito from './components/Carrito/Carrito.jsx';
 import Gestion from './components/Gestion/Gestion.jsx';
 import Login from './components/Login/Login.jsx';
 import RutaProtegida from './components/RutaProtegida/RutaProtegida.jsx';
+import Equipo from './components/Equipo/Equipo.jsx';
 
 function App() {
 
@@ -46,12 +47,7 @@ function App() {
                     </RutaProtegida>
                 } />
                 {/* Muestra de qué trata la página, junto con los integrantes del equipo en tarjetas */}
-                <Route path="/nosotros" element={
-                    <section>
-                        <h1>Sobre nosotros</h1>
-                        <p>Somos una tienda de libros usados online que ofrece grandes títulos a precios increíbles.</p>
-                    </section>
-                } />
+                <Route path="/nosotros" element={<Equipo />} />
                 {/* Permite enviar un formulario de contacto */}
                 <Route path="/contacto" element={
                     <section>

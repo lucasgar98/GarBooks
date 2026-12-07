@@ -1,0 +1,33 @@
+.sec_nosotros {
+    margin: 0 20px;
+}
+
+.p_nosotros {
+    text-align: justify;
+    margin: 6px 0;
+}
+
+.team_card_container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 10px 0;
+}
+
+.person_card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 15px;
+}
+
+.person_card img {
+    width: 150px;
+    height: 100px;
+}
+
+.puesto {
+    font-weight: 600;
+}
