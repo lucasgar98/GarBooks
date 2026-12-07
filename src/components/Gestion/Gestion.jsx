@@ -180,7 +180,7 @@ function Gestion() {
         return <p>Error: {error}</p>
     }
     return (
-        <div className={styles.gestion_container}>
+        <section className={styles.gestion_container}>
             <h1>Gestión de libros</h1>
             <FormularioProducto 
                 datosForm={datosForm} 
@@ -195,7 +195,7 @@ function Gestion() {
                 onEditar={manejarEditar}
                 onEliminar={manejarEliminar}
             />
-        </div>
+        </section>
     );
 }
 

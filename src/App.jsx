@@ -4,11 +4,12 @@
 import './App.css';
 import Layout from './components/Layout/Layout.jsx';
 import ProductosContainer from './components/ProductosContainer/ProductosContainer.jsx';
-import FormularioContainer from './components/FormularioContainer/FormularioContainer.jsx';
 import { Routes, Route } from 'react-router-dom';
 import ProductoDetalle from './components/ProductoDetalle/ProductoDetalle.jsx';
 import Carrito from './components/Carrito/Carrito.jsx';
 import Gestion from './components/Gestion/Gestion.jsx';
+import Login from './components/Login/Login.jsx';
+import RutaProtegida from './components/RutaProtegida/RutaProtegida.jsx';
 
 function App() {
 
@@ -40,10 +41,9 @@ function App() {
                 } />
                 {/* Permite gestionar los libros que ofrece la página */}
                 <Route path="/gestion" element={
-                    <section className="form_section">
-                        {/* Acá va el formulario para agregar/editar un libro junto con el listado de productos */}
+                    <RutaProtegida rolesPermitidos={"administrador"}>
                         <Gestion />
-                    </section>
+                    </RutaProtegida>
                 } />
                 {/* Muestra de qué trata la página, junto con los integrantes del equipo en tarjetas */}
                 <Route path="/nosotros" element={
@@ -63,6 +63,8 @@ function App() {
                 <Route path="/libro/:id" element={<ProductoDetalle />} />
                 {/* Permite acceder al carrito de compras */}
                 <Route path="/carrito" element={<Carrito />} />
+                {/* Ruta para el inicio de sesión */}
+                <Route path="/login" element={<Login />} />
             </Route>
         </Routes>
     );

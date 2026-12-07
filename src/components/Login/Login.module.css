@@ -1,0 +1,12 @@
+.form_login {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form_login input {
+    max-width: 500px;
+    width: 40%;
+}
