@@ -21,8 +21,24 @@ async function leerCupones() {
 async function crearCupon(cupon) {
     // Obtenemos la referencia a la colección de cupones  
     const colRef = collection(db, "cupones");
-    // Creamos el documento
-    await addDoc(colRef, cupon);
+    // Creamos el documento y retornamos los datos junto con su ID generado
+    const docRef = await addDoc(colRef, cupon);
+    return {...cupon, id: docRef.id};
+}
+
+// Función para buscar un cupón válido por su código (sin distinguir mayúsculas/minúsculas)
+async function buscarCuponPorCodigo(codigo) {
+    const codigoLimpio = codigo.trim().toUpperCase();
+    if (!codigoLimpio) {
+        return null;
+    }
+    // Obtenemos los cupones de la base de datos de Firestore
+    const cupones = await leerCupones();
+    // Buscamos el cupón en la lista de cupones
+    const cuponEncontrado = cupones.find(
+        (cupon) => cupon.codigo.trim().toUpperCase() === codigoLimpio
+    );
+    return cuponEncontrado || null;
 }
 
 // Función para eliminar un cupón
@@ -35,4 +51,4 @@ async function eliminarCupon(id) {
     await deleteDoc(docRef);
 }
 
-export {leerCupones, crearCupon, eliminarCupon};
+export {leerCupones, crearCupon, buscarCuponPorCodigo, eliminarCupon};

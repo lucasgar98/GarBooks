@@ -95,11 +95,11 @@ function GestionCupones() {
         }
         try {
             // Creamos el cupón
-            await crearCupon(cupon);
+            const nuevoCupon = await crearCupon(cupon);
             // Actualizamos el estado de cupones, pasándole a la función setCupones
             // una función que actualiza el estado a partir del estado anterior (crea un array con
-            // los cupones anteriores más el nuevo cupón)
-            setCupones((cuponAnt) => [...cuponAnt, cupon]);
+            // los cupones anteriores más el nuevo cupón con su ID)
+            setCupones((cuponAnt) => [...cuponAnt, nuevoCupon]);
             alert("Cupón creado correctamente");
             // Volvemos el formulario a su estado inicial
             setDatosForm(estadoInicialForm);
