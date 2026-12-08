@@ -1,3 +1,4 @@
+// ======= LISTADO PRODUCTOS =======
 /* Componente para listar los productos en la sección de gestión de productos */
 import styles from "./ListadoProductos.module.css";
 

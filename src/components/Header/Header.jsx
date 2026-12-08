@@ -24,7 +24,6 @@ function Header() {
                     <Link to="/" className={styles.header_links}>Inicio</Link>
                     <Link to="/libros" className={styles.header_links}>Nuestros libros</Link>
                     <Link to="/nosotros" className={styles.header_links}>Quiénes somos</Link>
-                    <Link to="/contacto" className={styles.header_links}>Contacto</Link>
                     <Link to="/carrito" className={styles.header_links}>Carrito 🛒<span>{totalLibros}</span></Link>
                     {/* Hacemos un renderizado condicional, de manera que si el usuario inició sesión, se
                     muestra su nombre en el header junto con la opción de cerrar sesión. En cambio, si no inició
@@ -34,10 +33,14 @@ function Header() {
                             <>
                                 <span>¡Hola, {usuario.nombre}!</span>
                                 {usuario.rol === "administrador" && (
-                                    <Link to="/gestion" className={styles.header_links}>
-                                        Gestionar libros
-                                    </Link>
-                                    /* Falta agregar el link para gestionar cupones */
+                                    <> 
+                                        <Link to="/gestion" className={styles.header_links}>
+                                            Gestionar libros
+                                        </Link>
+                                        <Link to="/cupones" className={styles.header_links}>
+                                            Gestionar cupones
+                                        </Link>
+                                    </>
                                 )}
                                 <button className={styles.btn_logout} onClick={logout}>Cerrar sesión</button>
                             </>

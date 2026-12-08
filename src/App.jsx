@@ -11,6 +11,7 @@ import Gestion from './components/Gestion/Gestion.jsx';
 import Login from './components/Login/Login.jsx';
 import RutaProtegida from './components/RutaProtegida/RutaProtegida.jsx';
 import Equipo from './components/Equipo/Equipo.jsx';
+import GestionCupones from './components/GestionCupones/GestionCupones.jsx';
 
 function App() {
 
@@ -46,15 +47,14 @@ function App() {
                         <Gestion />
                     </RutaProtegida>
                 } />
+                {/* Permite gestionar los cupones de descuento */}
+                <Route path="/cupones" element={
+                    <RutaProtegida rolesPermitidos={"administrador"}>
+                        <GestionCupones />
+                    </RutaProtegida>
+                } />
                 {/* Muestra de qué trata la página, junto con los integrantes del equipo en tarjetas */}
                 <Route path="/nosotros" element={<Equipo />} />
-                {/* Permite enviar un formulario de contacto */}
-                <Route path="/contacto" element={
-                    <section>
-                        <h1>Contactanos</h1>
-                        <p>Comunicate con nosotros y te responderemos a la brevedad.</p>
-                    </section>
-                } />
                 {/* Muestra el detalle de un libro con un determinado ID */}
                 <Route path="/libro/:id" element={<ProductoDetalle />} />
                 {/* Permite acceder al carrito de compras */}
