@@ -28,8 +28,6 @@ function Gestion() {
     const [cargando, setCargando] = useState(true);
     // Estado que guarda los datos del formulario
     const [datosForm, setDatosForm] = useState(estadoInicialForm);
-    // Estado que guarda el producto que se va a editar
-    //const [prodAEditar, setProdAEditar] = useState(null);
     // Estado que indica si se está editando o agregando un producto
     const [modoForm, setModoForm] = useState("agregar");
 
@@ -71,13 +69,11 @@ function Gestion() {
     }
     // Callback que se ejecuta cuando se desea editar un libro
     const manejarEditar = (producto) => {
-        //setProdAEditar({...producto});
         setDatosForm({ ...producto });
         setModoForm("editar");
     }
     // Función que se ejecuta cuando decidimos cancelar la edición
     const cancelarEdicion = () => {
-        //setProdAEditar(null);
         setDatosForm(estadoInicialForm);
         setModoForm("agregar");
     }
@@ -95,10 +91,6 @@ function Gestion() {
             await eliminarLibro(id);
             // Actualizamos el array de productos, quitando el libro eliminado
             setProductos((prodAnt) => prodAnt.filter((prod) => prod.id !== id));
-
-            /*if(prodAEditar.id === id) {
-                setProdAEditar(null);
-            } */
             alert("Libro eliminado correctamente");
         }
         catch (error) {
@@ -133,7 +125,6 @@ function Gestion() {
             if (modoForm === "editar") {
                 // Actualizamos el libro en la base de datos
                 const libroAct = await actualizarLibros(libro);
-                //const prodActualizado = await updateProd(producto);
                 // Actualizamos la lista de libros, modificando solamente aquellos productos que
                 // fueron actualizados
                 setProductos((prodAnt) =>
@@ -143,8 +134,6 @@ function Gestion() {
                 );
                 // Cambiamos el modo del formulario a agregar
                 setModoForm("agregar");
-                // Ponemos en null el producto a editar, porque ya lo actualizamos
-                //setProdAEditar(null);
                 alert("Libro actualizado correctamente");
             }
             else if (modoForm === "agregar") {
@@ -170,14 +159,6 @@ function Gestion() {
         }
     }
 
-    if (cargando) {
-        // Si todavía no terminó la consulta, mostramos un mensaje de cargando
-        return <p>Cargando productos, por favor espere...</p>
-    }
-    if (error) {
-        // Si hubo un error, mostramos un mensaje de error
-        return <p>Error: {error}</p>
-    }
     return (
         <>
             <section className={styles.gestion_container}>
@@ -192,11 +173,19 @@ function Gestion() {
             </section>
             <section className={styles.lista_libros}>
                 <h2>Lista de libros</h2>
-                <ListadoProductos
-                    productos={productos}
-                    onEditar={manejarEditar}
-                    onEliminar={manejarEliminar}
-                />
+                {
+                    cargando ? (
+                        <p>Cargando libros, por favor espere...</p>
+                    ) : error ? (
+                        <p>Error al obtener los libros: {error}</p>
+                    ) : (
+                        <ListadoProductos
+                            productos={productos}
+                            onEditar={manejarEditar}
+                            onEliminar={manejarEliminar}
+                        />
+                    )
+                }
             </section>
         </>
     );

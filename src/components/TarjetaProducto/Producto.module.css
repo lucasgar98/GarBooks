@@ -7,10 +7,6 @@
     display: flex;
     transition: box-shadow 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
 }
-.book_card:hover {
-    box-shadow: var(--shadow-md);
-    border-color: #d8cbb8;
-}
 .link_detalle {
     width: 100%;
     text-decoration: none;

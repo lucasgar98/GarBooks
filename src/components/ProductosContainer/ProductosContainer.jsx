@@ -2,6 +2,7 @@
 /* Componente contenedor o cerebro. Se encarga de ir a buscar la lista de productos a una API (inicialmente,
 para simular una consulta a una API, leemos datos de una archivo json). Le pasa la lista de productos
 al componente organizador */
+import styles from "./ProductosContainer.module.css";
 import { useEffect, useState } from "react";
 import ProductosList from "../ProductosList/ProductosList.jsx";
 import { leerLibros } from "../../services/productServices.js"
@@ -49,7 +50,7 @@ function ProductosContainer({soloOferta}) {
                     <h1>Bienvenidos a GarBooks</h1>
                     <p>La mejor tienda de libros online. Libros usados en excelente estado a precios increíbles.</p>
                 </section>
-                <section className="book_cards_section">
+                <section className={styles.book_cards_section}>
                     {/* Acá van las tarjetas de productos */}
                     <h2>Destacados de hoy</h2>
                     {
@@ -66,9 +67,9 @@ function ProductosContainer({soloOferta}) {
                 </section>
                 </>
             ) : (
-                <section className="book_cards_section">
+                <section className={styles.book_cards_section}>
                     <h1>Nuestros libros</h1>
-                    <p>Contamos con más de 50 títulos disponibles sobre distintos géneros. </p>
+                    <p className={styles.texto_libros}>Contamos con más de 50 títulos disponibles sobre distintos géneros. </p>
                     {/* Acá van las tarjetas de productos */}
                     {
                         cargando ? (
