@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import ProductosList from "../ProductosList/ProductosList.jsx";
 import { leerLibros } from "../../services/productServices.js"
 
-function ProductosContainer({ soloOferta = false }) {
+function ProductosContainer({soloOferta}) {
     // Creamos un estado para guardar los productos
     const [productos, setProductos] = useState([]);
     // Creamos un estado para guardar el error
@@ -35,23 +35,57 @@ function ProductosContainer({ soloOferta = false }) {
         }
         obtenerLibros();
     }, []);
-
-    if (cargando) {
-        // Si todavía no terminó la consulta, mostramos un mensaje de cargando
-        return <p>Cargando los libros, por favor espere...</p>;
-    }
-    if (error) {
-        // Si hubo un error, mostramos un mensaje de error
-        return <p>Error al obtener los libros: {error}</p>;
-    }
     // Se mostrarán los libros en oferta en la página de inicio y todos los libros en la sección
     // de "Nuestros libros". Para ello pasamos al componente una prop soloOfertas, que valdrá true
     // cuando el componente sea invocado desde la página de inicio, y false cuando el componente sea
     // invocado desde la página de Nuesteos Libros
     const librosVisibles = soloOferta == true ? productos.filter((prod) => prod.oferta == true) : productos;
-
     return (
-        <ProductosList productos={librosVisibles} />
+        <>
+        {
+            soloOferta ? (
+                <> 
+                <section>
+                    <h1>Bienvenidos a GarBooks</h1>
+                    <p>La mejor tienda de libros online. Libros usados en excelente estado a precios increíbles.</p>
+                </section>
+                <section className="book_cards_section">
+                    {/* Acá van las tarjetas de productos */}
+                    <h2>Destacados de hoy</h2>
+                    {
+                        cargando ? (
+                            /* Si todavía no terminó la consulta, mostramos un mensaje de cargando */
+                            <p>Cargando los libros, por favor espere...</p>
+                        ) : error ? (
+                            /* Si hubo un error, mostramos un mensaje de error */
+                            <p>Error al obtener los libros: {error}</p>
+                        ) : (
+                            <ProductosList productos={librosVisibles} />
+                        )
+                    }
+                </section>
+                </>
+            ) : (
+                <section className="book_cards_section">
+                    <h1>Nuestros libros</h1>
+                    <p>Contamos con más de 50 títulos disponibles sobre distintos géneros. </p>
+                    {/* Acá van las tarjetas de productos */}
+                    {
+                        cargando ? (
+                            /* Si todavía no terminó la consulta, mostramos un mensaje de cargando */
+                            <p>Cargando los libros, por favor espere...</p>
+                        ) : error ? (
+                            /* Si hubo un error, mostramos un mensaje de error */
+                            <p>Error al obtener los libros: {error}</p>
+                        ) : (
+                            <ProductosList productos={librosVisibles} />
+                        )
+                    }
+                </section>
+            )
+        }
+        </>
+
     );
 }
 

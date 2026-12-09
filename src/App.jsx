@@ -1,7 +1,5 @@
 // ======= APP =======
 /* Componente que contiene toda la página web. Es invocado por el componente main para ser renderizado */
-
-import './App.css';
 import Layout from './components/Layout/Layout.jsx';
 import ProductosContainer from './components/ProductosContainer/ProductosContainer.jsx';
 import { Routes, Route } from 'react-router-dom';
@@ -20,27 +18,9 @@ function App() {
             {/* Ruta "padre" de todas las otras rutas. Envuelve a todas las rutas de la página */}
             <Route element={<Layout />}>
                 {/* Página de inicio */}
-                <Route path="/" element={
-                    <>
-                        <section>
-                            <h1>Bienvenidos a GarBooks</h1>
-                            <p>La mejor tienda de libros online. Libros usados en excelente estado a precios increíbles.</p>
-                        </section>
-                        <section className="book_cards_section">
-                            {/* Acá van las tarjetas de productos */}
-                            <h2>Destacados de hoy</h2>
-                            <ProductosContainer soloOferta={true} />
-                        </section>
-                    </>
-                } />
+                <Route path="/" element={<ProductosContainer soloOferta={true} />} />
                 {/* Muestra todos los libros disponibles */}
-                <Route path="/libros" element={
-                    <section>
-                        <h1>Nuestros libros</h1>
-                        <p>Contamos con más de 50 títulos disponibles sobre distintos géneros. </p>
-                        <ProductosContainer soloOferta={false} />
-                    </section>
-                } />
+                <Route path="/libros" element={<ProductosContainer soloOferta={false} />} />
                 {/* Permite gestionar los libros que ofrece la página */}
                 <Route path="/gestion" element={
                     <RutaProtegida rolesPermitidos={"administrador"}>
