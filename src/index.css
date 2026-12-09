@@ -56,11 +56,11 @@ input, button, textarea, select {
 }
 
 button {
-  background-color: var(--brand-soft);
+  background-color: var(--primary);
   border-radius: var(--btn-radius);
   border: 1px solid var(--border);
   font-weight: 700;
-  color: var(--text-muted);
+  color: #fff;
 }
 
 a {

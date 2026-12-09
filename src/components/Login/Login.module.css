@@ -1,4 +1,11 @@
+.login_section {
+    display: flex;
+    justify-content: center;
+    padding: 2rem 0;
+}
+
 .form_login {
+    width: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -7,6 +14,34 @@
 }
 
 .form_login input {
-    max-width: 500px;
-    width: 40%;
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: var(--btn-radius);
+    background-color: var(--bg);
+    color: var(--text-h);
+    font-size: 16px;
+    padding: 8px;
+}
+
+.login_card {
+    max-width: 400px;
+    width: 100%;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem; 
+}
+
+.btn_login {
+    width: 100%;
+    padding: 0.6rem 0.6rem;
+    cursor: pointer;
+}
+
+.btn_login:hover {
+    background-color: var(--primary-hover);
 }

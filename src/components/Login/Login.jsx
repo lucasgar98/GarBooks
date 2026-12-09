@@ -35,7 +35,8 @@ function Login () {
     }
     // Retornamos el formulario de inicio de sesión
     return (
-        <>
+        <section className={styles.login_section}>
+                    <div className={styles.login_card}>
             <h2>Iniciar sesión</h2>
             <form className={styles.form_login} onSubmit={manejarLogin}>
                 <input 
@@ -52,11 +53,13 @@ function Login () {
                     onChange={(e) => setPassword(e.target.value)}
                     required
                 />
-                <button type="submit">
+                <button type="submit" className={styles.btn_login}>
                     Iniciar sesión
                 </button>
             </form>
-        </>
+        </div>
+        </section>
+
     );
 }
 
