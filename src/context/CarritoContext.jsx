@@ -1,7 +1,11 @@
 // ====== CARRITO-CONTEXT ======
 /* Componente para crear un contexto asociado al carrito, lo que nos va a permitir guardar de
 forma global la cantidad de productos en el carrito para que pueda ser accedido por varios componentes */
-import { useState, useContext, createContext } from "react";
+import { useState, useContext, useEffect, createContext } from "react";
+
+// Variables que se guardan en el localStorage del navegador
+const STORAGE_CARRITO_KEY = "garbooks_carrito";
+const STORAGE_CUPON_KEY = "garbooks_cupon";
 
 // Creamos el contexto asociado al carrito llamando a la función createContext
 // Debemos exportar esta variable para que el contexto esté disponible para otros componentes
@@ -12,7 +16,7 @@ const CarritoContext = createContext();
 // De esta manera, evitamos tener que llamar a useContext cada vez que utilizamos el contexto
 function useCart() {
     const context = useContext(CarritoContext);
-    if(!context) {
+    if (!context) {
         // Si se intenta usar el contexto fuera del proveedor (CarritoProvider) saltará un error
         throw new Error("Error: useCart no puede usarse fuera del proveedor");
     }
@@ -21,24 +25,74 @@ function useCart() {
 
 // Proveedor (etiqueta que va a envolver el App)
 // Incluye el estado global del carrito y funciones para realizar modificaciones a ese carrito
-function CarritoProvider({children}) {
-    // Estado para guardar los productos que se van agregando al carrito
-    const [carrito, setCarrito] = useState([]);
+function CarritoProvider({ children }) {
+    // Estado para guardar los productos que se van agregando al carrito. Se inicializa 
+    // leyendo la clave de localStorage que almacena el carrito, de manera que no se pierda el
+    // estado del carrito al recargar la página
+    const [carrito, setCarrito] = useState(() => {
+        try {
+            const carritoGuardado = localStorage.getItem(STORAGE_CARRITO_KEY);
+            return carritoGuardado ? JSON.parse(carritoGuardado) : [];
+        } 
+        catch (error) {
+            console.error("Error al leer el carrito de localStorage:", error);
+            return [];
+        }
+    });
     // Estado para guardar el cupón de descuento aplicado actualmente (null si no hay ninguno)
-    const [cuponAplicado, setCuponAplicado] = useState(null);
+    // Al igual que el estado del carrito, se inicializa leyendo la clave de localStorage que almacena
+    // el cupón, de manera que no se pierda el estado del cupón al recargar la página
+    const [cuponAplicado, setCuponAplicado] = useState(() => {
+        try {
+            const cuponGuardado = localStorage.getItem(STORAGE_CUPON_KEY);
+            return cuponGuardado ? JSON.parse(cuponGuardado) : null;
+        } 
+        catch (error) {
+            console.error("Error al leer el cupón de localStorage:", error);
+            return null;
+        }
+    });
+
+    // Sincronizamos el carrito con localStorage cada vez que cambia mediante useEffect, ya que 
+    // se trata de una operación externa al componente
+    useEffect(() => {
+        try {
+            localStorage.setItem(STORAGE_CARRITO_KEY, JSON.stringify(carrito));
+        } catch (error) {
+            console.error("Error al guardar el carrito en localStorage:", error);
+        }
+    }, [carrito]);
+
+    // Sincronizamos el cupón aplicado con localStorage cada vez que cambia mediante useEffect, ya que
+    // se trata de una operación externa al componente
+    useEffect(() => {
+        try {
+            if (cuponAplicado) {
+                localStorage.setItem(STORAGE_CUPON_KEY, JSON.stringify(cuponAplicado));
+            } else {
+                localStorage.removeItem(STORAGE_CUPON_KEY);
+            }
+        } catch (error) {
+            console.error("Error al guardar el cupón en localStorage:", error);
+        }
+    }, [cuponAplicado]);
 
     // Función para agregar un producto al carrito. Recibe como parámetros el producto y la cantidad
     function addToCart(producto, cantidad) {
         if (cantidad <= 0) {
             return;
         }
+        // Stock máximo leído de la base de datos
+        const stockMaximo = producto.stock;
         // Buscamos el ítem en el carrito, para verificar si ya existe
         const itemEnCarrito = carrito.find(item => item.id === producto.id);
-        if(itemEnCarrito) {
+        if (itemEnCarrito) {
             // Si el producto ya existe en el carrito, actualizamos su cantidad
+            const nuevaCantidad = item.cantidad + cantidad;
+            const cantidadValida = stockMaximo > 0 ? Math.min(nuevaCantidad, stockMaximo) : nuevaCantidad;
             const carritoActualizado = carrito.map(item =>
                 item.id === producto.id
-                    ? { ...item, cantidad: item.cantidad + cantidad }
+                    ? { ...item, cantidad: cantidadValida }
                     : item
             );
             setCarrito(carritoActualizado);
@@ -62,7 +116,7 @@ function CarritoProvider({children}) {
                 if (item.id !== prodId) {
                     return item;
                 }
-                const stockMaximo = Number(item.stock);
+                const stockMaximo = item.stock;
                 const cantidadValida =
                     stockMaximo > 0 ? Math.min(nuevaCantidad, stockMaximo) : nuevaCantidad;
                 return { ...item, cantidad: cantidadValida };
@@ -70,12 +124,12 @@ function CarritoProvider({children}) {
         );
     }
     // Función para vaciar el carrito y quitar el cupón aplicado
-    function clearCart () {
+    function clearCart() {
         setCarrito([]);
         setCuponAplicado(null);
     }
     // Función para eliminar un ítem específico del carrito
-    function removeItem (prodId) {
+    function removeItem(prodId) {
         // Actualizamos el carrito, quitando el producto con el ID pasado como argumento
         const carritoActualizado = carrito.filter(item => item.id !== prodId);
         setCarrito(carritoActualizado);
@@ -89,17 +143,17 @@ function CarritoProvider({children}) {
     }
     // Función que devuelve la cantidad de un producto específico. Recibe como argumento el ID
     // del producto específico
-    function getItemQuantity (prodId) {
+    function getItemQuantity(prodId) {
         const itemEnCarrito = carrito.find(item => item.id === prodId);
         return itemEnCarrito ? itemEnCarrito.cantidad : 0;
     }
     // Función que devuelve la cantidad total de productos
-    function getCartQuantity () {
+    function getCartQuantity() {
         const totalProductos = carrito.reduce((total, item) => total + item.cantidad, 0);
         return totalProductos;
     }
     // Función que calcula el precio total de todos los productos (sin descuento)
-    function getCartTotal () {
+    function getCartTotal() {
         const totalCarrito = carrito.reduce((total, item) => total + Number(item.precio) * item.cantidad, 0);
         return totalCarrito;
     }
@@ -133,27 +187,27 @@ function CarritoProvider({children}) {
     // El proveedor retorna un componente que contiene el estado del carrito junto
     // con las funciones para realizar operaciones sobre ese carrito
     return (
-    <CarritoContext.Provider
-        value={{
-            carrito,
-            cuponAplicado,
-            addToCart,
-            updateItemQuantity,
-            clearCart,
-            removeItem,
-            isInCart,
-            getItemQuantity,
-            getCartQuantity,
-            getCartTotal,
-            aplicarCupon,
-            quitarCupon,
-            getDescuento,
-            getTotalConDescuento
-        }}
-    >
-        {children} {/* Aseguramos que todo lo que envuelva CarritoProvider pueda acceder al carrito */}
-    </CarritoContext.Provider>
-    );   
+        <CarritoContext.Provider
+            value={{
+                carrito,
+                cuponAplicado,
+                addToCart,
+                updateItemQuantity,
+                clearCart,
+                removeItem,
+                isInCart,
+                getItemQuantity,
+                getCartQuantity,
+                getCartTotal,
+                aplicarCupon,
+                quitarCupon,
+                getDescuento,
+                getTotalConDescuento
+            }}
+        >
+            {children} {/* Aseguramos que todo lo que envuelva CarritoProvider pueda acceder al carrito */}
+        </CarritoContext.Provider>
+    );
 }
 
-export {CarritoContext, useCart, CarritoProvider};
+export { CarritoContext, useCart, CarritoProvider };

@@ -7,6 +7,7 @@ import { Link, useNavigate } from "react-router-dom";
 import styles from "./Carrito.module.css";
 import { useCart } from "../../context/CarritoContext";
 import { buscarCuponPorCodigo } from "../../services/cuponesServices";
+import { actualizarLibros } from "../../services/productServices";
 
 function Carrito() {
     // Obtenemos el estado y funciones del carrito desde el contexto
@@ -72,6 +73,12 @@ function Carrito() {
     // Función que se ejecuta al presionar el botón de finalizar compra
     const finalizarCompra = () => {
         alert(`¡Compra finalizada! Total abonado: $${totalFinal}`);
+        // Actualizamos la base de datos quitando los libros que fueron comprados
+        carrito.forEach((item) => {
+            item.stock -= item.cantidad;
+            delete item.cantidad;
+            actualizarLibros(item);
+        });
         // Limpiamos el carrito y volvemos a la página de inicio
         clearCart();
         navigate("/");
@@ -108,9 +115,9 @@ function Carrito() {
                 {/* Columna izquierda: listado de libros en el carrito */}
                 <div className={styles.items_lista}>
                     {carrito.map((item) => {
-                        const stockMaximo = Number(item.stock);
+                        const stockMaximo = item.stock;
                         const alcanzoStock = stockMaximo > 0 && item.cantidad >= stockMaximo;
-                        const subtotalItem = Number(item.precio) * item.cantidad;
+                        const subtotalItem = item.precio * item.cantidad;
 
                         return (
                             <article key={item.id} className={styles.item_card}>
@@ -135,7 +142,7 @@ function Carrito() {
                                     </p>
                                     {item.stock !== undefined && item.stock !== null && (
                                         <p className={styles.item_stock}>
-                                            Stock disponible: {item.stock}
+                                            Stock disponible: {Math.max(0, item.stock - item.cantidad)}
                                         </p>
                                     )}
                                 </div>
