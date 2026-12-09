@@ -2,58 +2,31 @@
 /* Componente presentacional asociado a las tarjetas de productos, cuya función es recibir datos de
 un producto y mostrarlos en pantalla. Los datos los recibirá del organizador, el cual recorrerá la lista
 de productos, invocando a este componente en cada iteración.
-Los datos recibidos son: nombre, precio, stock e imagen. A su vez, se recibe el ID para que, al hacer
+Los datos recibidos son: nombre, precio e imagen. A su vez, se recibe el ID para que, al hacer
 clic sobre un producto, se abra una página con los detalles del mismo */
-//import Contador from "../Contador/Contador.jsx";
 import { Link } from "react-router-dom";
-import { useCart } from "../../context/CarritoContext.jsx";
-import { useState } from "react";
 import styles from "./Producto.module.css";
 
-function Producto({id, nombre, precio, stock, imagen}) {
-    // Creamos un objeto producto a partir de las propiedades
-    const libro = {id, nombre, precio, stock, imagen};
-    // Creamos un estado para guardar la cantidad de productos
-    const [cantidad, setCantidad] = useState(0);
-    // Traemos del contexto las funciones addToCart (para agregar productos al carrito) y
-    // getItemQuantity (para obtener la cantidad de productos de un ítem específico)
-    const {addToCart, getItemQuantity} = useCart();
-    // Obtenemos la cantidad actual ya existente en el carrito del producto con un determinado ID
-    const cantidadActual = getItemQuantity(id);
-
-    // Función para incrementar la cantidad de productos
-    const incrementarLibros = () => {
-        setCantidad(cantidad+1);
-    }
-    // Función para decrementar el contador
-    const decrementarLibros = () => {
-        if(cantidad > 0){
-            setCantidad(cantidad-1);
-        }
-    }
-    // Función para agregar un libro al carrito
-    const agregarLibro = () => {
-        addToCart(libro, cantidad);
-        alert(`Se agregaron ${cantidad} unidades de ${nombre} al carrito`);
-    }
+function Producto({id, nombre, precio, imagen}) {
 
     return(
-        <div className={styles.book_card}>
+        <article className={styles.book_card}>
             <Link to={`/libro/${id}`} className={styles.link_detalle}>
-                <img src={imagen} className={styles.book_img}></img>
-                <h3>{nombre}</h3>
-                <strong><p>${precio}</p></strong>
-                <span>Stock: {stock}</span>
+                <div className={styles.img_wrapper}>
+                    {imagen ? (
+                        <img src={imagen} alt={nombre} className={styles.book_img} />
+                    ) : (
+                        <div className={styles.img_placeholder} aria-hidden="true">
+                            📚
+                        </div>
+                    )}                    
+                </div>
+                <h3 className={styles.book_title}>{nombre}</h3>
+                <p className={styles.book_price}>
+                    ${precio}
+                </p>
             </Link>
-            <div className={styles.btn_inc_dec}>
-                <button onClick={decrementarLibros}>-</button>
-                {/* Mostramos la cantidad actual ya existente en el carrito de un determinado 
-                producto entre el botón de decrementar y el botón de incrementar */}
-                <label>{cantidadActual}</label>
-                <button onClick={incrementarLibros}>+</button>
-            </div>
-            <button onClick={agregarLibro}>Agregar {cantidad} al carrito</button>
-        </div>
+        </article>
     );
 }
 

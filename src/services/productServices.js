@@ -18,6 +18,21 @@ async function leerLibros() {
     ));
 }
 
+// Operación leer (lee un libro con un determinado ID)
+async function leerLibro(id) {
+    // Quitamos los espacios en blanco al comienzo y al final del ID
+    const idLimpio = id.trim();
+    // Creamos una referencia al documento
+    const docRef = doc(db, "libros", idLimpio);
+    // Obtenemos el documento de la base de datos
+    const docLibro = await getDoc(docRef);
+    if (!docLibro.exists()) {
+        return null;
+    }
+    // Retornamos el libro junto con el ID
+    return {...docLibro.data(), id: idLimpio};            
+}
+
 // Operación Update (editar o actualizar un libro)
 async function actualizarLibros(prod) {
     // Extraemos el ID y los datos del libro
@@ -62,4 +77,4 @@ async function eliminarLibro(id) {
     await deleteDoc(docRef);
 }
 
-export {leerLibros, actualizarLibros, crearLibro, eliminarLibro};
+export {leerLibros, leerLibro, actualizarLibros, crearLibro, eliminarLibro};
