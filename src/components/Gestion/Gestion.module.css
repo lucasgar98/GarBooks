@@ -1,5 +1,7 @@
 .gestion_container {
-    max-width: 900px;
-    margin: 2rem auto;
-    padding: 1rem;
+    margin-bottom: 2rem;
+}
+
+.lista_libros {
+    margin: 0 16px 16px 16px;
 }

@@ -4,7 +4,7 @@ de gestión de cupones, la cual sólo estará disponible para los usuarios admin
 crear o eliminar cupones.
 Al igual que el componente Gestion, muestra un formulario para agregar un nuevo cupón, y debajo una lista
 de todos los cupones disponibles */
-
+import styles from "./GestionCupones.module.css";
 import { useEffect, useState } from "react";
 import { eliminarCupon, leerCupones, crearCupon } from "../../services/cuponesServices";
 import FormularioCupon from "../FormularioCupon/FormularioCupon";
@@ -29,25 +29,25 @@ function GestionCupones() {
     useEffect(() => {
         // Obtenemos los cupones de la base de datos
         leerCupones()
-        .then((cupon) => {
-            // Actualizamos el estado que guarda los cupones
-            setCupones(cupon);
-        })
-        .catch((error) => {
-            console.error("Error al obtener los cupones: ", error);
-            setError(error);
-        })
-        .finally(() => {
-            // Ponemos en false el estado cargando, para indicar que ya se recibió la respuesta
-            setCargando(false);            
-        });
+            .then((cupon) => {
+                // Actualizamos el estado que guarda los cupones
+                setCupones(cupon);
+            })
+            .catch((error) => {
+                console.error("Error al obtener los cupones: ", error);
+                setError(error);
+            })
+            .finally(() => {
+                // Ponemos en false el estado cargando, para indicar que ya se recibió la respuesta
+                setCargando(false);
+            });
     }, []);
     // ====== CALLBACKS PARA MANEJAR EVENTOS ======
     // Callback que se ejecuta cuando cambian alguno de los campos del formulario
     const manejarCambio = (evento) => {
         // Extraemos los atributos name (nombre que identifica al campo), value (valor del campo),
         // type (tipo de campo) y checked (atributo del checkbox)
-        const {name, value} = evento.target;
+        const { name, value } = evento.target;
         // Actualizamos el estado del formulario a partir del estado anterior
         setDatosForm((formAnt) => (
             {
@@ -61,7 +61,7 @@ function GestionCupones() {
         // Abrimos un modal de confirmación en la ventana del navegador
         const confirmar = window.confirm("¿Está seguro que desea eliminar este cupon?");
 
-        if(!confirmar) {
+        if (!confirmar) {
             return;
         }
 
@@ -70,10 +70,10 @@ function GestionCupones() {
             await eliminarCupon(id);
             // Actualizamos el array de cupones, quitando el libro eliminado
             setCupones((cuponAnt) => cuponAnt.filter((cupon) => cupon.id !== id));
-            
+
             alert("Cupón eliminado correctamente");
         }
-        catch(error) {
+        catch (error) {
             console.error(error);
             alert("No se pudo eliminar el cupón");
         }
@@ -88,8 +88,7 @@ function GestionCupones() {
             porcentaje: Number(datosForm.porcentaje)
         }
         // Validamos los campos del formulario
-        if(cupon.codigo === "" || cupon.porcentaje > 100 || cupon.porcentaje < 0)
-        {
+        if (cupon.codigo === "" || cupon.porcentaje > 100 || cupon.porcentaje < 0) {
             alert("Verifique los datos ingresados");
             return;
         }
@@ -104,34 +103,38 @@ function GestionCupones() {
             // Volvemos el formulario a su estado inicial
             setDatosForm(estadoInicialForm);
         }
-        catch(error) {
+        catch (error) {
             console.error(error);
             alert("No se pudo guardar el cupón");
         }
     }
 
     return (
-        <section>
-            <h1>Gestión de cupones</h1>
-            <FormularioCupon 
-                datosForm={datosForm}
-                manejarCambioEnt={manejarCambio}
-                manejarEnvioForm={manejarEnvio}
-            />
-            <h2>Listado de cupones</h2>
-            {
-                cargando ? (
-                    <p>Cargando cupones, por favor espere...</p>                   
-                ) : error ? (
-                    <p>Error al obtener los cupones: {error}</p>
-                ) : (
-                    <ListadoCupones 
-                        cupones={cupones}
-                        onEliminar={manejarEliminar}
-                    />
-                )
-            }
-        </section>
+        <>
+            <section>
+                <h1>Gestión de cupones</h1>
+                <FormularioCupon
+                    datosForm={datosForm}
+                    manejarCambioEnt={manejarCambio}
+                    manejarEnvioForm={manejarEnvio}
+                />
+            </section>
+            <section className={styles.lista_cupones}>
+                <h2>Listado de cupones</h2>
+                {
+                    cargando ? (
+                        <p>Cargando cupones, por favor espere...</p>
+                    ) : error ? (
+                        <p>Error al obtener los cupones: {error}</p>
+                    ) : (
+                        <ListadoCupones
+                            cupones={cupones}
+                            onEliminar={manejarEliminar}
+                        />
+                    )
+                }
+            </section>
+        </>
     );
 }
 

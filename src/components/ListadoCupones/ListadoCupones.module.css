@@ -1,7 +1,6 @@
 .lista_container {
     display: flex;
     justify-content: center;
-    margin: 10px 0;
 }
 
 .lista {
@@ -17,6 +16,14 @@
     justify-content: space-between;
     gap: 1rem;
     padding: 0.75rem;
-    border: 1px solid #ddd;
-    border-radius: 6px;
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.item button {
+    cursor: pointer;
+}
+
+.item button:hover {
+    background-color: var(--primary-hover);
 }

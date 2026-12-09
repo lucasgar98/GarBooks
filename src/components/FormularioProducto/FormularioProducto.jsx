@@ -41,13 +41,13 @@ function FormularioProducto({datosForm, manejarCambioEnt, manejarEnvioForm, modo
                     <textarea id="descripcion" name="descripcion" value={datosForm.descripcion} placeholder="Ej. 3° libro de Un Mundo Inmenso..."
                         maxLength={300} onChange={manejarCambioEnt} />
                 </div>
-                <div>
+                <div className={styles.checkbox_group}>
                     <label htmlFor="oferta">Libro en oferta: </label>
                     <input id="oferta" type="checkbox" name="oferta" checked={datosForm.oferta} 
                         onChange={manejarCambioEnt} />
                 </div>
                 <div className={styles.btn_container}>
-                    <button type="submit">
+                    <button type="submit" className={styles.btn_guardar}>
                         {modoForm === "agregar" ? "Guardar libro" : "Actualizar libro"}
                     </button>
                     {

@@ -20,7 +20,7 @@ function FormularioCupon({datosForm, manejarCambioEnt, manejarEnvioForm}) {
                     />
                 </div>
                 <div className={styles.btn_container}>
-                    <button type="submit">Crear cupón</button>
+                    <button type="submit" className={styles.btn_crear}>Crear cupón</button>
                 </div>
             </form>
         </div>

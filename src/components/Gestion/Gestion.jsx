@@ -60,7 +60,7 @@ function Gestion() {
     const manejarCambio = (evento) => {
         // Extraemos los atributos name (nombre que identifica al campo), value (valor del campo),
         // type (tipo de campo) y checked (atributo del checkbox)
-        const {name, value, type, checked} = evento.target;
+        const { name, value, type, checked } = evento.target;
         // Actualizamos el estado del formulario a partir del estado anterior
         setDatosForm((formAnt) => (
             {
@@ -72,7 +72,7 @@ function Gestion() {
     // Callback que se ejecuta cuando se desea editar un libro
     const manejarEditar = (producto) => {
         //setProdAEditar({...producto});
-        setDatosForm({...producto});
+        setDatosForm({ ...producto });
         setModoForm("editar");
     }
     // Función que se ejecuta cuando decidimos cancelar la edición
@@ -86,7 +86,7 @@ function Gestion() {
         // Abrimos un modal de confirmación en la ventana del navegador
         const confirmar = window.confirm("¿Está seguro que desea eliminar este libro?");
 
-        if(!confirmar) {
+        if (!confirmar) {
             return;
         }
 
@@ -95,13 +95,13 @@ function Gestion() {
             await eliminarLibro(id);
             // Actualizamos el array de productos, quitando el libro eliminado
             setProductos((prodAnt) => prodAnt.filter((prod) => prod.id !== id));
-            
+
             /*if(prodAEditar.id === id) {
                 setProdAEditar(null);
             } */
             alert("Libro eliminado correctamente");
         }
-        catch(error) {
+        catch (error) {
             console.error(error);
             alert("No se pudo eliminar el libro");
         }
@@ -121,23 +121,22 @@ function Gestion() {
             oferta: datosForm.oferta
         };
         // Validamos los campos del formulario
-        if(!libro.id || !libro.nombre || datosForm.precio.trim() === "" ||
+        if (!libro.id || !libro.nombre || datosForm.precio.trim() === "" ||
             !Number.isFinite(libro.precio) || libro.precio <= 0 ||
             datosForm.stock.trim() === "" || !Number.isFinite(libro.stock) ||
-            !Number.isInteger(libro.stock) || libro.stock < 0)
-        {
+            !Number.isInteger(libro.stock) || libro.stock < 0) {
             alert("Verifique los datos ingresados");
             return;
         }
         // Creamos el producto
         try {
-            if(modoForm === "editar") {
+            if (modoForm === "editar") {
                 // Actualizamos el libro en la base de datos
                 const libroAct = await actualizarLibros(libro);
                 //const prodActualizado = await updateProd(producto);
                 // Actualizamos la lista de libros, modificando solamente aquellos productos que
                 // fueron actualizados
-                setProductos((prodAnt) => 
+                setProductos((prodAnt) =>
                     prodAnt.map((prod) =>
                         prod.id === libroAct.id ? libroAct : prod
                     )
@@ -148,10 +147,10 @@ function Gestion() {
                 //setProdAEditar(null);
                 alert("Libro actualizado correctamente");
             }
-            else if(modoForm === "agregar") {
+            else if (modoForm === "agregar") {
                 // Creamos el libro
                 const libroCreado = await crearLibro(libro);
-                if(!libroCreado) {
+                if (!libroCreado) {
                     // Si el libro no fue creado, es porque ya existe
                     alert("Ya existe un libro con ese ID");
                     return;
@@ -165,37 +164,41 @@ function Gestion() {
             // Volvemos el formulario a su estado inicial
             setDatosForm(estadoInicialForm);
         }
-        catch(error) {
+        catch (error) {
             console.error(error);
             alert("No se pudo guardar el libro");
         }
     }
 
-    if(cargando) {
+    if (cargando) {
         // Si todavía no terminó la consulta, mostramos un mensaje de cargando
         return <p>Cargando productos, por favor espere...</p>
     }
-    if(error) {
+    if (error) {
         // Si hubo un error, mostramos un mensaje de error
         return <p>Error: {error}</p>
     }
     return (
-        <section className={styles.gestion_container}>
-            <h1>Gestión de libros</h1>
-            <FormularioProducto 
-                datosForm={datosForm} 
-                manejarEnvioForm={manejarEnvio}
-                manejarCambioEnt={manejarCambio}
-                modoForm={modoForm}
-                onCancelar={cancelarEdicion}
-            />
-            <h2>Lista de productos</h2> 
-            <ListadoProductos 
-                productos={productos} 
-                onEditar={manejarEditar}
-                onEliminar={manejarEliminar}
-            />
-        </section>
+        <>
+            <section className={styles.gestion_container}>
+                <h1>Gestión de libros</h1>
+                <FormularioProducto
+                    datosForm={datosForm}
+                    manejarEnvioForm={manejarEnvio}
+                    manejarCambioEnt={manejarCambio}
+                    modoForm={modoForm}
+                    onCancelar={cancelarEdicion}
+                />
+            </section>
+            <section className={styles.lista_libros}>
+                <h2>Lista de libros</h2>
+                <ListadoProductos
+                    productos={productos}
+                    onEditar={manejarEditar}
+                    onEliminar={manejarEliminar}
+                />
+            </section>
+        </>
     );
 }
 
