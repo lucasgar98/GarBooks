@@ -1,8 +1,13 @@
 .header {
     background-color: var(--brand);
+    padding: 0 10px;
 }
 
-.header div {
+.titulo {
+    margin: 4px;
+}
+
+.header > div {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -10,10 +15,48 @@
 
 .header nav {
     display: flex;
+    align-items: center;
     gap: 20px;
 }
 
 .header_links {
     color: var(--text);
-    font-weight: bold;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.link_carrito {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.icono_carrito {
+    font-size: 18px;
+}
+
+.texto_user {
+    font-size: 0.9rem;
+}
+
+.total_libros {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 1px solid var(--brand-soft);
+    background-color: var(--brand-soft);
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.btn_logout {
+    background-color: var(--brand);
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text);
 }

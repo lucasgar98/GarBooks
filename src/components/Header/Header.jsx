@@ -17,21 +17,24 @@ function Header() {
     return (
         <header className={styles.header}>
             <div>
-                <h1>GarBooks</h1>
+                <h1 className={styles.titulo}>GarBooks</h1>
                 <nav>
                     {/* Enlaces a diferentes secciones de la página, definidas con el componente
                     <Link>, el cual reemplaza a la etiqueta*/}
                     <Link to="/" className={styles.header_links}>Inicio</Link>
                     <Link to="/libros" className={styles.header_links}>Nuestros libros</Link>
                     <Link to="/nosotros" className={styles.header_links}>Quiénes somos</Link>
-                    <Link to="/carrito" className={styles.header_links}>Carrito 🛒<span>{totalLibros}</span></Link>
+                    <Link to="/carrito" className={styles.link_carrito}>
+                        <span className={styles.icono_carrito}>🛒</span>
+                        <span className={styles.total_libros}>{totalLibros}</span>
+                    </Link>
                     {/* Hacemos un renderizado condicional, de manera que si el usuario inició sesión, se
                     muestra su nombre en el header junto con la opción de cerrar sesión. En cambio, si no inició
                     sesión, mostramos sólo la opción de iniciar sesión */}
                     {
                         usuario ? (
                             <>
-                                <span>¡Hola, {usuario.nombre}!</span>
+                                <span className={styles.texto_user}>¡Hola, {usuario.nombre}!</span>
                                 {usuario.rol === "administrador" && (
                                     <> 
                                         <Link to="/gestion" className={styles.header_links}>
