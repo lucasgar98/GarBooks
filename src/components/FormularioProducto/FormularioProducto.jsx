@@ -4,8 +4,8 @@ entradas del formulario así como también los callbacks para manejar los evento
 invocado por el componente contenedor asociado al formulario */
 import styles from "./FormularioProducto.module.css";
 
-function FormularioProducto({datosForm, manejarCambioEnt, manejarEnvioForm, modoForm, onCancelar}) {
-    
+function FormularioProducto({ datosForm, manejarCambioEnt, manejarEnvioForm, modoForm, onCancelar }) {
+
     return (
         <div className={styles.form_container}>
             <form className={styles.form_producto} onSubmit={manejarEnvioForm}>
@@ -34,7 +34,7 @@ function FormularioProducto({datosForm, manejarCambioEnt, manejarEnvioForm, modo
                 <div>
                     <label htmlFor="imagen">Imagen (URL): </label>
                     <input id="imagen" type="url" name="imagen" value={datosForm.imagen} placeholder="https://..."
-                        onChange={manejarCambioEnt}/>
+                        onChange={manejarCambioEnt} />
                 </div>
                 <div>
                     <label htmlFor="descripcion">Descripción del libro: </label>
@@ -43,16 +43,24 @@ function FormularioProducto({datosForm, manejarCambioEnt, manejarEnvioForm, modo
                 </div>
                 <div className={styles.checkbox_group}>
                     <label htmlFor="oferta">Libro en oferta: </label>
-                    <input id="oferta" type="checkbox" name="oferta" checked={datosForm.oferta} 
+                    <input id="oferta" type="checkbox" name="oferta" checked={datosForm.oferta}
                         onChange={manejarCambioEnt} />
                 </div>
                 <div className={styles.btn_container}>
-                    <button type="submit" className={styles.btn_guardar}>
-                        {modoForm === "agregar" ? "Guardar libro" : "Actualizar libro"}
-                    </button>
                     {
-                        modoForm === "editar" && (
-                            <button onClick={onCancelar}>Cancelar edición</button>
+                        modoForm === "agregar" ? (
+                            <button type="submit" className={styles.btn_guardar}>
+                                Guardar libro
+                            </button>
+                        ) : modoForm === "editar" && (
+                            <>
+                                <button type="submit" className={styles.btn_actualizar}>
+                                    Actualizar libro
+                                </button>
+                                <button onClick={onCancelar} className={styles.btn_cancelar}>
+                                    Cancelar edición
+                                </button>
+                            </>
                         )
                     }
                 </div>

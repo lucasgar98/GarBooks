@@ -113,9 +113,9 @@ function Gestion() {
             oferta: datosForm.oferta
         };
         // Validamos los campos del formulario
-        if (!libro.id || !libro.nombre || datosForm.precio.trim() === "" ||
-            !Number.isFinite(libro.precio) || libro.precio <= 0 ||
-            datosForm.stock.trim() === "" || !Number.isFinite(libro.stock) ||
+        if (!libro.id || !libro.nombre ||
+            !Number.isFinite(libro.precio) || libro.precio <= 0 || 
+            !Number.isFinite(libro.stock) ||
             !Number.isInteger(libro.stock) || libro.stock < 0) {
             alert("Verifique los datos ingresados");
             return;

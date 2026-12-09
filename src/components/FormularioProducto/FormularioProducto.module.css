@@ -56,6 +56,7 @@
 .btn_container {
     display: flex;
     justify-content: center;
+    gap: 12px;
 }
 
 .btn_guardar {
@@ -64,6 +65,12 @@
     cursor: pointer;
 }
 
-.btn_guardar:hover {
+.btn_actualizar, .btn_cancelar {
+    width: 50%;
+    padding: 0.6rem 0.6rem;
+    cursor: pointer;   
+}
+
+.btn_guardar:hover, .btn_actualizar:hover, .btn_cancelar:hover {
     background-color: var(--primary-hover);
 }
